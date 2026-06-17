@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shreekant Bohra — skbohra.com</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --surface: #141414;
+      --border: #222;
+      --accent: #f4a623;
+      --accent2: #e8843a;
+      --text: #e8e8e8;
+      --muted: #888;
+      --card: #181818;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6rem 2rem 4rem;
+      max-width: 900px;
+      margin: 0 auto;
+      gap: 3rem;
+    }
+    .hero-text { flex: 1; }
+    .hero-photo {
+      flex-shrink: 0;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 3px solid rgba(244,166,35,0.4);
+      box-shadow: 0 0 40px rgba(244,166,35,0.15);
+    }
+    @media (max-width: 700px) {
+      .hero { flex-direction: column-reverse; align-items: flex-start; }
+      .hero-photo { width: 120px; height: 120px; align-self: center; }
+    }
+    .hero-eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.6rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #000;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── SECTION ── */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .section-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.01em;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .about-text { color: var(--muted); font-size: 1rem; line-height: 1.8; }
+    .about-text p + p { margin-top: 1rem; }
+    .stat-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+    }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ── VENTURES ── */
+    .ventures-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .venture-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .venture-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .venture-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(135deg, rgba(244,166,35,0.15), rgba(232,132,58,0.1));
+      border: 1px solid rgba(244,166,35,0.2);
+    }
+    .venture-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .venture-role {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .venture-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+    .venture-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      background: rgba(244,166,35,0.1);
+      border: 1px solid rgba(244,166,35,0.2);
+      color: var(--accent);
+    }
+
+    /* ── PRODUCT ── */
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: border-color 0.2s;
+    }
+    .product-card:hover { border-color: var(--accent); }
+    .product-header {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .product-icon {
+      font-size: 2rem;
+      width: 52px; height: 52px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(244,166,35,0.15), rgba(232,132,58,0.1));
+      border: 1px solid rgba(244,166,35,0.2);
+      flex-shrink: 0;
+    }
+    .product-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .product-url a {
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .product-url a:hover { text-decoration: underline; }
+    .product-badges {
+      margin-left: auto;
+      display: flex;
+      gap: 0.5rem;
+    }
+    .badge {
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      background: rgba(244,166,35,0.08);
+      border: 1px solid rgba(244,166,35,0.2);
+      color: var(--accent);
+    }
+    .product-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .product-links { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+    /* ── PAST VENTURES TIMELINE ── */
+    .timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 18px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    .tl-item {
+      display: flex;
+      gap: 1.5rem;
+      position: relative;
+      padding-bottom: 2rem;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .tl-body {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      flex: 1;
+      transition: border-color 0.2s;
+    }
+    .tl-body:hover { border-color: rgba(244,166,35,0.4); }
+    .tl-year {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .tl-name {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .tl-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+    .tl-press {
+      margin-top: 0.8rem;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .press-link {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .press-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── AWARD ── */
+    .award-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      border-left: 3px solid var(--accent);
+    }
+    .award-icon { font-size: 2.5rem; flex-shrink: 0; }
+    .award-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .award-event { font-size: 0.85rem; color: var(--accent); margin-bottom: 0.5rem; }
+    .award-desc { font-size: 0.9rem; color: var(--muted); }
+
+    /* ── INTERESTS ── */
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .interest-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+      text-align: center;
+    }
+    .interest-emoji { font-size: 2rem; margin-bottom: 0.5rem; }
+    .interest-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .interest-sub { font-size: 0.8rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    .contact-wrapper {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3.5rem 2rem;
+    }
+    .contact-wrapper h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .contact-wrapper p { color: var(--muted); margin-bottom: 2rem; }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 1rem; }
+      .nav-links { gap: 1rem; }
+      .about-grid,
+      .ventures-grid,
+      .interests-grid { grid-template-columns: 1fr; }
+      .tl-body { padding: 1rem; }
+      .hero h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">sk.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#ventures">Ventures</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#past">Past</a></li>
+      <li><a href="#recognition">Recognition</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Co-founder &amp; Builder</p>
+      <h1>Shreekant<br /><span>Bohra</span></h1>
+      <p class="hero-desc">
+        Tech entrepreneur building AI-powered solutions for clean energy.
+        Co-founder of Genex Technocrats &amp; Geekybuddha Technologies,
+        based in Rajasthan, India.
+      </p>
+      <div class="hero-cta">
+        <a href="#ventures" class="btn btn-primary">View Ventures</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+    <img
+      class="hero-photo"
+      src="https://cms.solarlive.in/media/original_images/shree_kant_bohra_co-founder.png"
+      alt="Shreekant Bohra"
+    />
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">About</p>
+    <h2 class="section-title">Turning solar energy into smart data</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm Shreekant Bohra — a software engineer and entrepreneur focused on
+          the intersection of renewable energy and intelligent technology.
+          My journey started in 2010 with Iddhis, a one-to-one social network
+          that was ahead of its time, later rebranded as Closest.in.
+        </p>
+        <p>
+          That venture led me to my co-founder and wife, Ritu Choudhary, with
+          whom I built Geekybuddha Technologies in 2012 — pioneering solar plant
+          monitoring in India. Today we run Genex Technocrats, building AI-powered
+          energy management, and SolarLive, our flagship monitoring platform.
+        </p>
+        <p>
+          Outside tech, I design board games and enjoy exploring creative
+          systems — a passion that shapes how I think about product design.
+        </p>
+      </div>
+      <div class="stat-block">
+        <div class="stat">
+          <div class="stat-num">14+</div>
+          <div class="stat-label">Years in tech &amp; solar industry</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Ventures &amp; products built</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2026</div>
+          <div class="stat-label">India Solar Week — Award Winner</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- VENTURES -->
+  <section id="ventures">
+    <p class="section-label">Ventures</p>
+    <h2 class="section-title">Companies I've built</h2>
+    <div class="ventures-grid">
+      <div class="venture-card">
+        <div class="venture-icon">⚡</div>
+        <div class="venture-name">Genex Technocrats LLP</div>
+        <div class="venture-role">Co-Founder &amp; Partner</div>
+        <div class="venture-desc">
+          AI-powered solar monitoring platform delivering smarter energy management.
+          Recognised at India Solar Week 2026 for Technology of the Year.
+          Incorporated in Jaipur, Rajasthan (2022).
+        </div>
+        <span class="venture-tag">AI · Solar · Energy Tech</span>
+      </div>
+      <div class="venture-card">
+        <div class="venture-icon">☀️</div>
+        <div class="venture-name">Geekybuddha Technologies</div>
+        <div class="venture-role">Co-Founder &amp; Director</div>
+        <div class="venture-desc">
+          Pioneer in solar plant monitoring and analytics, operating the
+          AkshyaPower platform. Provides real-time reporting, alerting,
+          and maintenance management. Co-founded with Ritu Choudhary in Jodhpur (2012).
+        </div>
+        <span class="venture-tag">Solar · SaaS · IoT</span>
+      </div>
+      <div class="venture-card">
+        <div class="venture-icon">🧂</div>
+        <div class="venture-name">Malaar Naturals</div>
+        <div class="venture-role">Co-Founder — New Venture</div>
+        <div class="venture-desc">
+          D2C wellness brand rooted in a family legacy of Thar desert salt
+          from Phalodi, Rajasthan. Handcrafted bath salts, body scrubs, and
+          healing pillows — free from synthetics, true to nature.
+        </div>
+        <span class="venture-tag">D2C · Wellness · Heritage</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <p class="section-label">Products</p>
+    <h2 class="section-title">What we've shipped</h2>
+    <div class="product-card">
+      <div class="product-header">
+        <div class="product-icon">🌐</div>
+        <div>
+          <div class="product-name">SolarLive</div>
+          <div class="product-url"><a href="https://solarlive.in" target="_blank" rel="noopener">solarlive.in</a></div>
+        </div>
+        <div class="product-badges">
+          <span class="badge">Web</span>
+          <span class="badge">Android</span>
+          <span class="badge">iOS</span>
+        </div>
+      </div>
+      <p class="product-desc">
+        An AI-powered intelligent solar monitoring platform for real-time analytics,
+        automation, and industrial intelligence. SolarLive lets plant operators
+        remotely monitor and control solar installations through a unified dashboard,
+        mobile apps, and automated alerting — enabling smarter energy management
+        and long-term sustainability.
+      </p>
+      <div class="product-links">
+        <a href="https://solarlive.in" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:0.82rem; padding:0.55rem 1.2rem;">Visit Website</a>
+        <a href="https://play.google.com/store/apps/details?id=com.geekybuddha.solarinsight" target="_blank" rel="noopener" class="btn btn-ghost" style="font-size:0.82rem; padding:0.55rem 1.2rem;">Google Play</a>
+        <a href="https://apps.apple.com/in/app/solarlive/id6754831617" target="_blank" rel="noopener" class="btn btn-ghost" style="font-size:0.82rem; padding:0.55rem 1.2rem;">App Store</a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- PAST VENTURES -->
+  <section id="past">
+    <p class="section-label">Early Ventures</p>
+    <h2 class="section-title">Where it all began</h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot">🎓</div>
+        <div class="tl-body">
+          <div class="tl-year">2009</div>
+          <div class="tl-name">Google Summer of Code — Sahana Foundation</div>
+          <div class="tl-desc">
+            Selected as a Google Summer of Code student, contributing to the
+            Sahana Foundation's open-source disaster management software —
+            used by governments and NGOs for humanitarian response worldwide.
+            One of the early sparks that shaped a career building software
+            that actually matters.
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">💬</div>
+        <div class="tl-body">
+          <div class="tl-year">2010 – 2011</div>
+          <div class="tl-name">Iddhis &rarr; Closest.in</div>
+          <div class="tl-desc">
+            A one-to-one social network built before WhatsApp changed the world —
+            later rebranded as Closest.in. The idea was simple but ahead of its time:
+            cut through the noise of social media and focus on direct, meaningful
+            person-to-person connections. Co-founded with Paras Kuhad and featured
+            in Economic Times as a platform that "aims to cut out clutter created
+            by social networking sites."
+          </div>
+          <div class="tl-press">
+            <a href="https://economictimes.indiatimes.com/tech/internet/iddhis-aims-to-cut-out-clutter-created-by-social-networking-sites/articleshow/7308418.cms" target="_blank" rel="noopener" class="press-link">Economic Times</a>
+            <a href="https://yourstory.com/2010/12/shree-kant-bohra-and-paras-kuhad-founders-iddhis" target="_blank" rel="noopener" class="press-link">YourStory</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">📱</div>
+        <div class="tl-body">
+          <div class="tl-year">2012</div>
+          <div class="tl-name">RingAd</div>
+          <div class="tl-desc">
+            An Android app that let users earn free mobile recharges by listening
+            to ad-based ringtones — before ad-supported apps were mainstream in India.
+            RingAd ran quietly in the background, delivering targeted ads as ringtones
+            based on user profile, and converted listens into recharge points.
+            A creative early experiment in attention-based mobile monetisation,
+            featured in TelecomTalk.
+          </div>
+          <div class="tl-press">
+            <a href="https://telecomtalk.info/now-get-recharged-for-your-ringtone-courtesy-ringad-mobile-app/91950/" target="_blank" rel="noopener" class="press-link">TelecomTalk</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- RECOGNITION -->
+  <section id="recognition">
+    <p class="section-label">Recognition</p>
+    <h2 class="section-title">Awards &amp; highlights</h2>
+    <div style="display:flex; flex-direction:column; gap:1rem;">
+      <div class="award-card">
+        <div class="award-icon">🏆</div>
+        <div>
+          <div class="award-title">Technology of the Year — AI-Based Solar Monitoring</div>
+          <div class="award-event">India Solar Week 2026</div>
+          <div class="award-desc">
+            Genex Technocrats LLP was recognised for integrating artificial intelligence
+            with solar monitoring systems to deliver smarter, more responsive, and
+            efficient energy management solutions across India.
+          </div>
+        </div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">🎓</div>
+        <div>
+          <div class="award-title">Google Summer of Code — Selected Student</div>
+          <div class="award-event">Google &amp; Sahana Foundation · 2009</div>
+          <div class="award-desc">
+            Selected for Google Summer of Code 2009, contributing to the Sahana
+            Foundation — an open-source disaster management platform used by
+            governments and NGOs worldwide for humanitarian response and crisis coordination.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- INTERESTS -->
+  <section id="interests">
+    <p class="section-label">Beyond work</p>
+    <h2 class="section-title">Interests &amp; pursuits</h2>
+    <div class="interests-grid">
+      <div class="interest-card">
+        <div class="interest-emoji">🌞</div>
+        <div class="interest-name">Clean Energy</div>
+        <div class="interest-sub">Advocate for solar &amp; renewable energy adoption in India</div>
+      </div>
+      <div class="interest-card">
+        <div class="interest-emoji">🤖</div>
+        <div class="interest-name">AI &amp; Automation</div>
+        <div class="interest-sub">Building intelligent systems that simplify complex operations</div>
+      </div>
+      <div class="interest-card">
+        <div class="interest-emoji">🐧</div>
+        <div class="interest-name">Open Source / FOSS</div>
+        <div class="interest-sub">Contributing to free &amp; open-source software; early contributor via Google Summer of Code</div>
+      </div>
+      <div class="interest-card">
+        <div class="interest-emoji">♟️</div>
+        <div class="interest-name">Board Game Design</div>
+        <div class="interest-sub">Designed "Salt Merchant" — published by Geekybuddha Games</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-wrapper">
+      <h3>Let's connect</h3>
+      <p>Interested in solar tech, AI, or just want to say hello?</p>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/shreekantbohra/" target="_blank" rel="noopener" class="btn btn-primary">
+          LinkedIn
+        </a>
+        <a href="mailto:skbohra@solarlive.in" class="btn btn-ghost">
+          Email Me
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Shreekant Bohra &mdash; skbohra.com</p>
+  </footer>
+
+</body>
+</html>
